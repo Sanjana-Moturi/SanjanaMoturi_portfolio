@@ -1,0 +1,1570 @@
+<!DOCTYPE html>
+<html lang="en" x-data="app()" :class="{'dark':dark}" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Sanjana Moturi - hands-on experience in Software Engineering, AI/ML, Computer Vision, and Full Stack Development.">
+  <meta name="author" content="Sanjana Moturi">
+  <title>Sanjana Moturi - Portfolio</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          },
+          colors: { accent: '#0F7A6D', 'accent-light': '#14A392' }
+        }
+      }
+    };
+      (function () {
+        emailjs.init("-IYjMQxaUgiBUw1Fe");
+      })();
+  </script>
+
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box
+    }
+
+    html,
+    body {
+      font-family: 'Inter', sans-serif
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      font-family: 'Space Grotesk', sans-serif
+    }
+
+    body {
+      transition: background-color .3s, color .3s
+    }
+
+    ::-webkit-scrollbar {
+      width: 5px
+    }
+
+    ::-webkit-scrollbar-track {
+      background: transparent
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #0F7A6D;
+      border-radius: 99px
+    }
+
+    *:focus-visible {
+      outline: 2px solid #14A392;
+      outline-offset: 2px;
+      border-radius: 4px
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity .6s cubic-bezier(.4, 0, .2, 1), transform .6s cubic-bezier(.4, 0, .2, 1)
+    }
+
+    .reveal.in {
+      opacity: 1;
+      transform: none
+    }
+
+    .d1 {
+      transition-delay: .08s
+    }
+
+    .d2 {
+      transition-delay: .16s
+    }
+
+    .d3 {
+      transition-delay: .24s
+    }
+
+    .d4 {
+      transition-delay: .32s
+    }
+
+    .nl {
+      position: relative
+    }
+
+    .nl::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1.5px;
+      background: currentColor;
+      transition: width .22s cubic-bezier(.4, 0, .2, 1)
+    }
+
+    .nl:hover::after,
+    .nl.on::after {
+      width: 100%
+    }
+
+    .shimmer {
+      position: relative;
+      overflow: hidden
+    }
+
+    .shimmer::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: rgba(255, 255, 255, .18);
+      transform: skewX(-20deg);
+      transition: left .4s cubic-bezier(.4, 0, .2, 1)
+    }
+
+    .shimmer:hover::after {
+      left: 160%
+    }
+
+    [x-cloak] {
+      display: none !important
+    }
+
+    .timeline-rail {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 15px;
+      width: 2px;
+      background: linear-gradient(to bottom, transparent, #E4E7EB 4%, #E4E7EB 96%, transparent)
+    }
+
+    .dark .timeline-rail {
+      background: linear-gradient(to bottom, transparent, #232A30 4%, #232A30 96%, transparent)
+    }
+
+    .timeline-node {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2px solid #C7CDD3;
+      transition: border-color .25s, background .25s, transform .25s;
+      z-index: 2
+    }
+
+    .dark .timeline-node {
+      background: #0B0E11;
+      border-color: #3A434B
+    }
+
+    .timeline-item:hover .timeline-node {
+      border-color: #0F7A6D;
+      background: #0F7A6D;
+      transform: scale(1.25)
+    }
+
+    .timeline-card {
+      transition: transform .28s cubic-bezier(.4, 0, .2, 1), border-color .2s, box-shadow .2s
+    }
+
+    .timeline-item:hover .timeline-card {
+      transform: translateX(4px);
+      border-color: #0F7A6D;
+      box-shadow: 0 8px 24px -12px rgba(15, 122, 109, .25)
+    }
+
+    .dark .timeline-item:hover .timeline-card {
+      border-color: #14A392;
+      box-shadow: 0 10px 28px -12px rgba(20, 163, 146, .4)
+    }
+
+    .logo-avatar {
+      transition: transform .25s cubic-bezier(.4, 0, .2, 1), box-shadow .25s
+    }
+
+    .timeline-item:hover .logo-avatar {
+      transform: scale(1.12);
+      box-shadow: 0 0 0 3px rgba(15, 122, 109, .15)
+    }
+
+    .dark .timeline-item:hover .logo-avatar {
+      box-shadow: 0 0 0 3px rgba(20, 163, 146, .25)
+    }
+
+    .timeline-logo {
+      transition: transform .25s cubic-bezier(.4, 0, .2, 1), border-color .25s, box-shadow .25s
+    }
+
+    .timeline-item .timeline-logo {
+      transform: scale(1.1);
+      border-color: #0F7A6D;
+      box-shadow: 0 0 0 4px rgba(15, 122, 109, .15)
+    }
+
+    .dark .timeline-item .timeline-logo {
+      border-color: #14A392;
+      box-shadow: 0 0 0 4px rgba(20, 163, 146, .25)
+    }
+
+
+    .card-h {
+      transition: transform .28s cubic-bezier(.4, 0, .2, 1), border-color .18s, box-shadow .2s
+    }
+
+    .card-h:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px -16px rgba(15, 122, 109, .28);
+      border-color: #0F7A6D
+    }
+
+    .dark .card-h:hover {
+      box-shadow: 0 14px 32px -14px rgba(20, 163, 146, .45);
+      border-color: #14A392
+    }
+
+    .chip {
+      transition: border-color .18s, color .18s, background-color .18s
+    }
+
+    .chip:hover {
+      border-color: #0F7A6D;
+      color: #0F7A6D
+    }
+
+    .dark .chip:hover {
+      border-color: #14A392;
+      color: #14A392
+    }
+
+    .gh-link {
+      transition: color .18s, transform .18s
+    }
+
+    .gh-link:hover {
+      color: #0F7A6D;
+      transform: scale(1.15)
+    }
+
+    .dark .gh-link:hover {
+      color: #14A392
+    }
+
+    .more-btn {
+      transition: transform .25s cubic-bezier(.4, 0, .2, 1), background-color .2s, border-color .2s
+    }
+
+    .more-btn:hover {
+      transform: translateY(-2px)
+    }
+
+    .cat-pill {
+      background: #E4F5F2;
+      color: #0F7A6D;
+      border: 1px solid #CBEAE4;
+    }
+
+    .dark .cat-pill {
+      background: #123832;
+      color: #5EEAD4;
+      border-color: #1F4A43;
+    }
+  </style>
+</head>
+
+<body class="bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 antialiased font-body">
+
+  <!-- ═══ NAV ═══ -->
+  <header class="fixed inset-x-0 top-0 z-50 transition-all duration-300"
+    :class="scrolled?'bg-white/90 dark:bg-zinc-950/90 backdrop-blur-md shadow-sm shadow-black/5':''">
+    <nav class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between" aria-label="Main navigation">
+
+      <a href="#hero" class="font-display font-bold text-2xl tracking-tight">
+        <span class="text-zinc-900 dark:text-white">Sanjana</span><span class="text-accent"> Moturi</span>
+      </a>
+
+      <ul class="hidden md:flex items-center gap-8 text-sm font-medium" role="list">
+        <li><a href="#about" class="nl transition-colors"
+            :class="current==='about' ? 'text-accent on' : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'">About</a>
+        </li>
+        <li><a href="#experience" class="nl transition-colors"
+            :class="current==='experience' ? 'text-accent on' : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'">Experience</a>
+        </li>
+        <li><a href="#skills" class="nl transition-colors"
+            :class="current==='skills' ? 'text-accent on' : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'">Skills</a>
+        </li>
+        <li><a href="#projects" class="nl transition-colors"
+            :class="current==='projects' ? 'text-accent on' : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'">Projects</a>
+        </li>
+        <li><a href="#education" class="nl transition-colors"
+            :class="current==='education' ? 'text-accent on' : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'">Education</a>
+        </li>
+        <li><a href="#contact" class="nl transition-colors"
+            :class="current==='contact' ? 'text-accent on' : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'">Contact</a>
+        </li>
+      </ul>
+
+      <div class="flex items-center gap-3">
+        <button @click="dark=!dark"
+          class="w-9 h-9 flex items-center justify-center rounded-full border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors"
+          :aria-label="dark?'Light mode':'Dark mode'">
+          <svg x-show="!dark" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+          </svg>
+          <svg x-show="dark" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M17.657 17.657l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
+          </svg>
+        </button>
+        <a href="#contact"
+          class="hidden md:inline-flex items-center gap-2 shimmer bg-accent text-white text-sm font-medium px-5 py-2 rounded-full hover:bg-accent-light transition-colors">Get
+          in touch</a>
+        <button @click="mobileMenu=!mobileMenu"
+          class="md:hidden w-9 h-9 flex items-center justify-center rounded-full border border-zinc-200 dark:border-zinc-800"
+          :aria-expanded="mobileMenu" aria-label="Toggle menu">
+          <svg x-show="!mobileMenu" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+            aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg x-show="mobileMenu" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+            aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <div x-show="mobileMenu" x-cloak x-transition:enter="transition ease-out duration-200"
+      x-transition:enter-start="opacity-0 -translate-y-2" x-transition:enter-end="opacity-100 translate-y-0"
+      x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100 translate-y-0"
+      x-transition:leave-end="opacity-0 -translate-y-2"
+      class="md:hidden bg-white dark:bg-zinc-950 border-t border-zinc-100 dark:border-zinc-900">
+      <ul class="flex flex-col px-6 py-5 gap-4 text-sm font-medium" role="list">
+        <li><a href="#about" @click="mobileMenu=false"
+            class="block text-zinc-700 dark:text-zinc-300 hover:text-accent transition-colors">About</a></li>
+        <li><a href="#experience" @click="mobileMenu=false"
+            class="block text-zinc-700 dark:text-zinc-300 hover:text-accent transition-colors">Experience</a></li>
+        <li><a href="#skills" @click="mobileMenu=false"
+            class="block text-zinc-700 dark:text-zinc-300 hover:text-accent transition-colors">Skills</a></li>
+        <li><a href="#projects" @click="mobileMenu=false"
+            class="block text-zinc-700 dark:text-zinc-300 hover:text-accent transition-colors">Projects</a></li>
+        <li><a href="#education" @click="mobileMenu=false"
+            class="block text-zinc-700 dark:text-zinc-300 hover:text-accent transition-colors">Education</a></li>
+        <li><a href="#contact" @click="mobileMenu=false"
+            class="block text-zinc-700 dark:text-zinc-300 hover:text-accent transition-colors">Contact</a></li>
+        <li class="pt-2 border-t border-zinc-100 dark:border-zinc-900">
+          <a href="#contact" @click="mobileMenu=false"
+            class="inline-flex shimmer bg-accent text-white font-medium text-sm px-5 py-2.5 rounded-full">Get in touch
+            →</a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ═══ HERO ═══ -->
+    <section id="hero" class="relative min-h-screen flex items-center pt-16 overflow-hidden">
+      <div class="absolute top-1/4 right-0 w-96 h-96 bg-accent/10 rounded-full blur-3xl pointer-events-none"
+        aria-hidden="true"></div>
+      <div
+        class="absolute bottom-1/4 left-0 w-64 h-64 bg-zinc-200/40 dark:bg-zinc-800/20 rounded-full blur-3xl pointer-events-none"
+        aria-hidden="true"></div>
+
+      <div class="relative z-10 max-w-6xl mx-auto px-6 py-24 w-full">
+        <div class="grid lg:grid-cols-[1.15fr_0.85fr] gap-14 items-center">
+
+          <div>
+            <p class="reveal font-mono text-xs text-accent tracking-widest uppercase mb-4">Open to internships •
+              Full-Time Roles • Research Collaborations</p>
+            <h1
+              class="reveal d1 font-display font-bold text-5xl md:text-6xl leading-[1.08] tracking-tight text-zinc-900 dark:text-white mb-6">
+              Hi, I'm <span class="text-accent">Sanjana Moturi</span>
+            </h1>
+            <p
+              class="reveal d2 text-lg md:text-xl text-zinc-500 dark:text-zinc-400 font-light leading-relaxed max-w-xl mb-10">
+              Computer Science undergraduate specializing in <strong
+                class="font-medium text-zinc-700 dark:text-zinc-300">Cyber-Physical Systems</strong> with hands-on
+              experience in Software Engineering, AI/ML, Computer Vision, and Full Stack Development.<br />Passionate
+              about building intelligent, scalable software that solves real-world problems.
+            </p>
+            <div class="reveal d3 flex flex-wrap gap-4">
+              <a href="#projects"
+                class="shimmer inline-flex items-center gap-2 bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 font-medium px-7 py-3.5 rounded-full hover:bg-zinc-700 dark:hover:bg-zinc-200 transition-colors text-sm">
+                View my work
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+              </a>
+              <a href="#contact"
+                class="inline-flex items-center gap-2 border border-zinc-300 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 font-medium px-7 py-3.5 rounded-full hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-colors text-sm">Get
+                in touch</a>
+              <a href="assets/Sanjana_Moturi_Resume.pdf" download
+                class="inline-flex items-center gap-2 text-zinc-500 dark:text-zinc-400 font-medium px-2 py-3.5 hover:text-accent dark:hover:text-accent transition-colors text-sm">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
+                </svg>
+                Resume
+              </a>
+            </div>
+          </div>
+
+          <div class="reveal d2 flex justify-center">
+            <div class="relative">
+              <div
+                class="w-72 h-72 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-accent/15 shadow-xl bg-zinc-100 dark:bg-zinc-900">
+                <img src="assets/pfp.jpeg" alt="Sanjana Moturi" class="w-full h-full object-cover">
+              </div>
+              <div
+                class="absolute inset-0 rounded-full border border-dashed border-accent/80 scale-110 pointer-events-none"
+                aria-hidden="true"></div>
+              <div
+                class="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-accent text-white text-xs font-medium px-4 py-2 rounded-full shadow-lg whitespace-nowrap">
+                Open to opportunities</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ ABOUT ═══ -->
+    <section id="about" class="py-24 bg-zinc-50 dark:bg-zinc-900/40">
+      <div class="max-w-4xl mx-auto px-6">
+        <p class="reveal font-mono text-xs text-accent tracking-widest uppercase mb-3">Get to know me</p>
+        <h2 class="reveal d1 font-display font-bold text-4xl md:text-5xl text-zinc-900 dark:text-white mb-8">About Me
+        </h2>
+        <div class="reveal d2 space-y-5 text-zinc-600 dark:text-zinc-400 leading-relaxed text-base md:text-lg">
+          <p>Final-year Computer Science Engineering student specializing in Cyber Physical Systems at Vellore Institute
+            of Technology, Chennai, with hands-on experience across Software Engineering, Artificial Intelligence,
+            Machine Learning, Computer Vision, Medical Image Processing, Full Stack Development, Generative AI, Embedded
+            Systems, and Cybersecurity.</p>
+          <p>Completed three industry internships spanning healthcare technology, enterprise software, robotics, and
+            AI-driven agriculture. Contributed to two research publications currently under review in Medical AI and
+            Cybersecurity, focusing on deep learning for OCT image segmentation and hybrid intrusion detection systems.
+          </p>
+          <p>Proficient in designing scalable full-stack applications, retrieval-augmented generation (RAG) systems,
+            intelligent document processing pipelines, computer vision workflows, and AI-powered healthcare solutions.
+            Passionate about building reliable, production-ready software that integrates AI/ML into real-world
+            applications.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ EXPERIENCE ═══ -->
+    <section id="experience" class="py-24">
+      <div class="max-w-5xl mx-auto px-6">
+        <div class="mb-16">
+          <p class="reveal font-mono text-xs text-accent tracking-widest uppercase mb-3">Where I've worked</p>
+          <h2 class="reveal d1 font-display font-bold text-4xl md:text-5xl text-zinc-900 dark:text-white">Experience
+          </h2>
+        </div>
+
+        <div class="relative pl-11">
+          <div class="timeline-rail" aria-hidden="true"></div>
+
+          <!-- Item 1 -->
+          <div class="timeline-item reveal relative mb-14">
+            <span class="timeline-node absolute -left-11 top-1.5"></span>
+            <div class="flex items-center gap-2.5 mb-2">
+
+              <div
+                class="timeline-logo w-12 h-12 rounded-full overflow-hidden border-2 border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 shadow-sm z-10">
+                <img src="assets/enlight_wisdom.jpg" alt="Thinksynq Solutions logo" class="w-full h-full object-cover">
+              </div>
+              <p class="font-mono text-xs text-accent">APR 2025 — PRESENT</p>
+            </div>
+            <div
+              class="timeline-card bg-white dark:bg-zinc-900 mt-4 border border-zinc-100 dark:border-zinc-800 rounded-2xl p-7">
+              <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1">
+                <h3 class="font-display font-bold text-xl text-zinc-900 dark:text-white">Image Processing Intern</h3>
+                <span class="text-xs text-zinc-400">Chennai, India</span>
+              </div>
+              <p class="text-sm font-medium text-accent mb-4">Enlight Wisdom</p>
+              <ul class="space-y-2.5 text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">
+                <li class="flex gap-2.5"><span class="text-accent mt-1">›</span>Hand-labeled 1,500+ field images into a
+                  clean two-class crop/weed dataset in Roboflow.</li>
+                <li class="flex gap-2.5"><span class="text-accent mt-1">›</span>Checked data quality across different
+                  cameras, angles and field conditions so the training set stayed consistent.</li>
+                <li class="flex gap-2.5"><span class="text-accent mt-1">›</span>Wrote augmentation pipelines in OpenCV,
+                  PyWavelets and NumPy - CLAHE, geometric transforms and wavelet/curvelet-based processes - to fix class
+                  imbalance.</li>
+                <li class="flex gap-2.5"><span class="text-accent mt-1">›</span>Handed off balanced, YOLO-ready datasets
+                  that lifted accuracy on the weed-detection model.</li>
+              </ul>
+              <div class="flex flex-wrap gap-2 mt-5">
+                <span
+                  class="chip text-xs border border-zinc-200 dark:border-zinc-700 text-zinc-500 dark:text-zinc-400 px-3 py-1 rounded-full">Roboflow</span>
+                <span
+                  class="chip text-xs border border-zinc-200 dark:border-zinc-700 text-zinc-500 dark:text-zinc-400 px-3 py-1 rounded-full">OpenCV</span>
+                <span
+                  class="chip text-xs border border-zinc-200 dark:border-zinc-700 text-zinc-500 dark:text-zinc-400 px-3 py-1 rounded-full">Python</span>
+                <span
+                  class="chip text-xs border border-zinc-200 dark:border-zinc-700 text-zinc-500 dark:text-zinc-400 px-3 py-1 rounded-full">YOLO</span>
+                <span
+                  class="chip text-xs border border-zinc-200 dark:border-zinc-700 text-zinc-500 dark:text-zinc-400 px-3 py-1 rounded-full">NumPy</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="timeline-item reveal relative mb-14">
+            <span class="timeline-node absolute -left-11 top-1.5"></span>
+            <div class="flex items-center gap-2.5 mb-2">
+              <div
+                class="timeline-logo w-12 h-12 rounded-full overflow-hidden border-2 border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 shadow-sm z-10">
+                <img src="assets/thinksynq_logo.jpg" alt="Thinksynq Solutions logo" class="w-full h-full object-cover">
+              </div>
+              <p class="font-mono text-xs text-accent">MAY 2026 - JUN 2026</p>
+            </div>
+            <div
+              class="timeline-card bg-white dark:bg-zinc-900 border mt-4 border-zinc-100 dark:border-zinc-800 rounded-2xl p-7">
+              <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1">
+                <h3 class="font-display font-bold text-xl text-zinc-900 dark:text-white">Information Technology Summer
+                  Intern</h3>
+                <span class="text-xs text-zinc-400">Chennai, India</span>
+              </div>
+              <p class="text-sm font-medium text-accent mb-4">Thinksynq Solutions</p>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed mb-4">Spent the summer shipping three
+                production tools spanning full-stack development, AI integration and document processing.</p>
+              <ul class="space-y-2.5 text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">
+                <li class="flex gap-2.5"><span class="text-accent mt-1">›</span>Built ThinkTool HRMS, an enterprise
+                  application supporting employee management, bulk CSV/XLSX processing, AI chatbot integration, and
+                  automated email workflows.</li>
+                <li class="flex gap-2.5"><span class="text-accent mt-1">›</span>Designed the retrieval logic behind a
+                  secure, multi-source RAG chatbot used across the product.</li>
+                <li class="flex gap-2.5"><span class="text-accent mt-1">›</span>Developed a dual-mode PDF processing
+                  pipeline using direct text extraction for digital PDFs and OCR for scanned PDFs, enabling accurate
+                  document search and information retrieval.</li>
+              </ul>
+              <p class="text-xs text-zinc-400 mt-4 italic">See the Projects section for a closer look at each of these.
+              </p>
+              <div class="flex flex-wrap gap-2 mt-5">
+                <span
+                  class="chip text-xs border border-zinc-200 dark:border-zinc-700 text-zinc-500 dark:text-zinc-400 px-3 py-1 rounded-full">React</span>
+                <span
+                  class="chip text-xs border border-zinc-200 dark:border-zinc-700 text-zinc-500 dark:text-zinc-400 px-3 py-1 rounded-full">Flask</span>
+                <span
+                  class="chip text-xs border border-zinc-200 dark:border-zinc-700 text-zinc-500 dark:text-zinc-400 px-3 py-1 rounded-full">LangChain</span>
+                <span
+                  class="chip text-xs border border-zinc-200 dark:border-zinc-700 text-zinc-500 dark:text-zinc-400 px-3 py-1 rounded-full">FAISS</span>
+                <span
+                  class="chip text-xs border border-zinc-200 dark:border-zinc-700 text-zinc-500 dark:text-zinc-400 px-3 py-1 rounded-full">MySQL</span>
+                <span
+                  class="chip text-xs border border-zinc-200 dark:border-zinc-700 text-zinc-500 dark:text-zinc-400 px-3 py-1 rounded-full">OCR</span>
+                <span
+                  class="chip text-xs border border-zinc-200 dark:border-zinc-700 text-zinc-500 dark:text-zinc-400 px-3 py-1 rounded-full">LLM</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="timeline-item reveal relative">
+            <span class="timeline-node absolute -left-11 top-1.5"></span>
+            <div class="flex items-center gap-2.5 mb-2">
+              <div
+                class="timeline-logo w-12 h-12 rounded-full overflow-hidden border-2 border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 shadow-sm z-10">
+                <img src="assets/sentrix.jpg" alt="Thinksynq Solutions logo" class="w-full h-full object-cover">
+              </div>
+              <p class="font-mono text-xs text-accent">SEP 2025 - DEC 2025</p>
+            </div>
+            <div
+              class="timeline-card bg-white mt-4 dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800 rounded-2xl p-7">
+              <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1">
+                <h3 class="font-display font-bold text-xl text-zinc-900 dark:text-white">Software Engineer Intern</h3>
+                <span class="text-xs text-zinc-400">Chennai, India</span>
+              </div>
+              <p class="text-sm font-medium text-accent mb-4">Sentrix Robotics Pvt. Ltd.</p>
+              <ul class="space-y-2.5 text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">
+                <li class="flex gap-2.5"><span class="text-accent mt-1">›</span>Contributed to the development of
+                  GloveXR, an immersive XR platform for medical simulation and surgical training.</li>
+                <li class="flex gap-2.5"><span class="text-accent mt-1">›</span>Turned raw DICOM scans into
+                  voxel-accurate 3D organ models by building out a segmentation pipeline in 3D Slicer.</li>
+                <li class="flex gap-2.5"><span class="text-accent mt-1">›</span>Rebuilt high-poly medical meshes in
+                  Blender into lightweight, real-time-ready assets for XR.</li>
+                <li class="flex gap-2.5"><span class="text-accent mt-1">›</span>Worked alongside software, ML and
+                  game-dev teams to shape VR surgical-simulation workflows, including the PoC shown at the investor
+                  demo.</li>
+              </ul>
+              <div class="flex flex-wrap gap-2 mt-5">
+                <span
+                  class="chip text-xs border border-zinc-200 dark:border-zinc-700 text-zinc-500 dark:text-zinc-400 px-3 py-1 rounded-full">3D
+                  Slicer</span>
+                <span
+                  class="chip text-xs border border-zinc-200 dark:border-zinc-700 text-zinc-500 dark:text-zinc-400 px-3 py-1 rounded-full">Blender</span>
+                <span
+                  class="chip text-xs border border-zinc-200 dark:border-zinc-700 text-zinc-500 dark:text-zinc-400 px-3 py-1 rounded-full">DICOM</span>
+                <span
+                  class="chip text-xs border border-zinc-200 dark:border-zinc-700 text-zinc-500 dark:text-zinc-400 px-3 py-1 rounded-full">XR
+                  / VR</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ SKILLS ═══ -->
+    <section id="skills" class="py-24 bg-zinc-50 dark:bg-zinc-900/40">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="mb-14">
+          <p class="reveal font-mono text-xs text-accent tracking-widest uppercase mb-3">Toolbox</p>
+          <h2 class="reveal d1 font-display font-bold text-4xl md:text-5xl text-zinc-900 dark:text-white">Skills</h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+
+          <div
+            class="reveal d1 card-h bg-white dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800 rounded-2xl p-6">
+            <p class="font-mono text-[11px] text-accent uppercase tracking-widest mb-4">Languages</p>
+            <div class="flex flex-wrap gap-2">
+              <span
+                class="chip text-sm bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 px-3.5 py-1.5 rounded-full">C</span>
+              <span
+                class="chip text-sm bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 px-3.5 py-1.5 rounded-full">C++</span>
+              <span
+                class="chip text-sm bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 px-3.5 py-1.5 rounded-full">Java</span>
+              <span
+                class="chip text-sm bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 px-3.5 py-1.5 rounded-full">Python</span>
+              <span
+                class="chip text-sm bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 px-3.5 py-1.5 rounded-full">Dart</span>
+              <span
+                class="chip text-sm bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 px-3.5 py-1.5 rounded-full">TypeScript</span>
+              <span
+                class="chip text-sm bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 px-3.5 py-1.5 rounded-full">JavaScript</span>
+              <span
+                class="chip text-sm bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 px-3.5 py-1.5 rounded-full">SQL</span>
+            </div>
+          </div>
+
+          <div
+            class="reveal d2 card-h bg-white dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800 rounded-2xl p-6">
+            <p class="font-mono text-[11px] text-accent uppercase tracking-widest mb-4">Frontend</p>
+            <div class="flex flex-wrap gap-2">
+              <span
+                class="chip text-sm bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 px-3.5 py-1.5 rounded-full">HTML</span>
+              <span
+                class="chip text-sm bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 px-3.5 py-1.5 rounded-full">CSS</span>
+              <span
+                class="chip text-sm bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 px-3.5 py-1.5 rounded-full">Tailwind</span>
+              <span
+                class="chip text-sm bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 px-3.5 py-1.5 rounded-full">React.js</span>
+              <span
+                class="chip text-sm bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 px-3.5 py-1.5 rounded-full">Angular</span>
+              <span
+                class="chip text-sm bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 px-3.5 py-1.5 rounded-full">Vue.js</span>
+              <span
+                class="chip text-sm bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 px-3.5 py-1.5 rounded-full">Flutter</span>
+              <span
+                class="chip text-sm bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 px-3.5 py-1.5 rounded-full">Axios</span>
+            </div>
+          </div>
+
+          <div
+            class="reveal d3 card-h bg-white dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800 rounded-2xl p-6">
+            <p class="font-mono text-[11px] text-accent uppercase tracking-widest mb-4">Backend</p>
+            <div class="flex flex-wrap gap-2">
+              <span
+                class="chip text-sm bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 px-3.5 py-1.5 rounded-full">Node.js
+                / Express</span>
+              <span
+                class="chip text-sm bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 px-3.5 py-1.5 rounded-full">Django</span>
+              <span
+                class="chip text-sm bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 px-3.5 py-1.5 rounded-full">Flask</span>
+              <span
+                class="chip text-sm bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 px-3.5 py-1.5 rounded-full">PHP</span>
+              <span
+                class="chip text-sm bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 px-3.5 py-1.5 rounded-full">REST
+                APIs</span>
+              <span
+                class="chip text-sm bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 px-3.5 py-1.5 rounded-full">FastAPI</span>
+            </div>
+          </div>
+
+          <div
+            class="reveal d1 card-h bg-white dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800 rounded-2xl p-6">
+            <p class="font-mono text-[11px] text-accent uppercase tracking-widest mb-4">Databases</p>
+            <div class="flex flex-wrap gap-2">
+              <span
+                class="chip text-sm bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 px-3.5 py-1.5 rounded-full">MySQL</span>
+              <span
+                class="chip text-sm bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 px-3.5 py-1.5 rounded-full">SQLite</span>
+              <span
+                class="chip text-sm bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 px-3.5 py-1.5 rounded-full">MongoDB</span>
+              <span
+                class="chip text-sm bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 px-3.5 py-1.5 rounded-full">SQL
+                Plus</span>
+              <span
+                class="chip text-sm bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 px-3.5 py-1.5 rounded-full">SQLAlchemy</span>
+            </div>
+          </div>
+
+          <div
+            class="reveal d2 card-h bg-white dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800 rounded-2xl p-6">
+            <p class="font-mono text-[11px] text-accent uppercase tracking-widest mb-4">IoT &amp; Cloud</p>
+            <div class="flex flex-wrap gap-2">
+              <span
+                class="chip text-sm bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 px-3.5 py-1.5 rounded-full">Arduino</span>
+              <span
+                class="chip text-sm bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 px-3.5 py-1.5 rounded-full">Azure</span>
+              <span
+                class="chip text-sm bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 px-3.5 py-1.5 rounded-full">AWS</span>
+            </div>
+          </div>
+
+          <div
+            class="reveal d3 card-h bg-white dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800 rounded-2xl p-6">
+            <p class="font-mono text-[11px] text-accent uppercase tracking-widest mb-4">DevOps &amp; Tools</p>
+            <div class="flex flex-wrap gap-2">
+              <span
+                class="chip text-sm bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 px-3.5 py-1.5 rounded-full">Git</span>
+              <span
+                class="chip text-sm bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 px-3.5 py-1.5 rounded-full">GitHub</span>
+              <span
+                class="chip text-sm bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 px-3.5 py-1.5 rounded-full">CI/CD</span>
+              <span
+                class="chip text-sm bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 px-3.5 py-1.5 rounded-full">Docker</span>
+              <span
+                class="chip text-sm bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 px-3.5 py-1.5 rounded-full">Agile
+                Development</span>
+              <span
+                class="chip text-sm bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 px-3.5 py-1.5 rounded-full">Linux</span>
+              <span
+                class="chip text-sm bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 px-3.5 py-1.5 rounded-full">Emulators</span>
+              <span
+                class="chip text-sm bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 px-3.5 py-1.5 rounded-full">Oscilloscopes
+                &amp; Logic Analyzers</span>
+            </div>
+          </div>
+
+          <div
+            class="reveal d1 card-h bg-white dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800 rounded-2xl p-6">
+            <p class="font-mono text-[11px] text-accent uppercase tracking-widest mb-4">Core CS</p>
+            <div class="flex flex-wrap gap-2">
+              <span
+                class="chip text-sm bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 px-3.5 py-1.5 rounded-full">Data
+                Structures &amp; Algorithms</span>
+              <span
+                class="chip text-sm bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 px-3.5 py-1.5 rounded-full">OOPS</span>
+              <span
+                class="chip text-sm bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 px-3.5 py-1.5 rounded-full">DBMS</span>
+              <span
+                class="chip text-sm bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 px-3.5 py-1.5 rounded-full">Operating
+                Systems</span>
+              <span
+                class="chip text-sm bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 px-3.5 py-1.5 rounded-full">Computer
+                Networks</span>
+            </div>
+          </div>
+
+          <div
+            class="reveal d2 card-h bg-white dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800 rounded-2xl p-6 md:col-span-2 lg:col-span-2">
+            <p class="font-mono text-[11px] text-accent uppercase tracking-widest mb-4">AI/ML &amp; Domain</p>
+            <div class="flex flex-wrap gap-2">
+              <span
+                class="chip text-sm bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 px-3.5 py-1.5 rounded-full">Object
+                Detection</span>
+              <span
+                class="chip text-sm bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 px-3.5 py-1.5 rounded-full">Instance
+                Segmentation</span>
+              <span
+                class="chip text-sm bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 px-3.5 py-1.5 rounded-full">Anomaly
+                Detection</span>
+              <span
+                class="chip text-sm bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 px-3.5 py-1.5 rounded-full">RAG</span>
+              <span
+                class="chip text-sm bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 px-3.5 py-1.5 rounded-full">LangChain</span>
+              <span
+                class="chip text-sm bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 px-3.5 py-1.5 rounded-full">HuggingFace</span>
+              <span
+                class="chip text-sm bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 px-3.5 py-1.5 rounded-full">OpenCV</span>
+              <span
+                class="chip text-sm bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 px-3.5 py-1.5 rounded-full">NumPy</span>
+              <span
+                class="chip text-sm bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 px-3.5 py-1.5 rounded-full">PyTorch</span>
+              <span
+                class="chip text-sm bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 px-3.5 py-1.5 rounded-full">Pandas</span>
+              <span
+                class="chip text-sm bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 px-3.5 py-1.5 rounded-full">scikit-learn</span>
+              <span
+                class="chip text-sm bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 px-3.5 py-1.5 rounded-full">YOLO</span>
+              <span
+                class="chip text-sm bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 px-3.5 py-1.5 rounded-full">OCR</span>
+              <span
+                class="chip text-sm bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 px-3.5 py-1.5 rounded-full">FAISS</span>
+              <span
+                class="chip text-sm bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 px-3.5 py-1.5 rounded-full">PyWavelets</span>
+              <span
+                class="chip text-sm bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 px-3.5 py-1.5 rounded-full">ChatGroq</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ PROJECTS ═══ -->
+    <section id="projects" class="py-24" x-data="{ showMore: false }">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="mb-14">
+          <p class="reveal font-mono text-xs text-accent tracking-widest uppercase mb-3">Selected builds</p>
+          <h2 class="reveal d1 font-display font-bold text-4xl md:text-5xl text-zinc-900 dark:text-white">Projects</h2>
+        </div>
+
+        <!-- First 6 -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+          <!-- ThinkTool HRMS -->
+          <article
+            class="reveal d1 card-h relative flex flex-col bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-7 border border-zinc-100 dark:border-zinc-800">
+            <a href="https://github.com/Sanjana-Moturi/ThinkTool-HRMS" target="_blank" rel="noopener noreferrer"
+              aria-label="View ThinkTool HRMS on GitHub" class="gh-link absolute top-6 right-6 text-zinc-400">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+              </svg>
+            </a>
+            <p class="font-mono text-[11px] text-zinc-400 mb-2">JUN 2026</p>
+            <span
+              class="inline-block w-fit text-[11px] font-medium uppercase tracking-wide px-2.5 py-1 rounded-full mb-3 cat-pill">Enterprise
+              Software · Full Stack · AI</span>
+            <h3 class="font-display font-bold text-lg text-zinc-900 dark:text-white mb-2 pr-6">ThinkTool HRMS</h3>
+            <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed mb-5 flex-1">Developed an enterprise HRMS
+              platform featuring user management, hierarchical location mapping, bulk CSV/XLSX processing, SMTP email
+              automation, AI chatbot integration, advanced search, and interactive 3D dashboards.</p>
+            <div class="flex flex-wrap gap-2 pt-4 border-t border-zinc-100 dark:border-zinc-800">
+              <span
+                class="chip border border-zinc-200 dark:border-zinc-700  text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">Java</span>
+              <span
+                class="chip border border-zinc-200 dark:border-zinc-700 text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">React</span>
+              <span
+                class="chip border border-zinc-200 dark:border-zinc-700 text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">Flask</span>
+              <span
+                class="chip border border-zinc-200 dark:border-zinc-700 text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">MySQL</span>
+              <span
+                class="chip border border-zinc-200 dark:border-zinc-700 text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">Jodit</span>
+              <span
+                class="chip border border-zinc-200 dark:border-zinc-700 text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">SMTP</span>
+              <span
+                class="chip border border-zinc-200 dark:border-zinc-700 text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">Spline</span>
+              <span
+                class="chip border border-zinc-200 dark:border-zinc-700 text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">REST
+                API</span>
+            </div>
+          </article>
+
+          <!-- Multi-Context AI Chatbot -->
+          <article
+            class="reveal d2 card-h relative flex flex-col bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-7 border border-zinc-100 dark:border-zinc-800">
+            <a href="https://github.com/Sanjana-Moturi/Multi-Context-AI-Chatbot" target="_blank"
+              rel="noopener noreferrer" aria-label="View Multi-Context AI Chatbot on GitHub"
+              class="gh-link absolute top-6 right-6 text-zinc-400">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+              </svg>
+            </a>
+            <p class="font-mono text-[11px] text-zinc-400 mb-2">MAY 2026</p>
+            <span
+              class="inline-block w-fit text-[11px] font-medium uppercase tracking-wide px-2.5 py-1 rounded-full mb-3 cat-pill">Generative
+              AI · RAG · LLM</span>
+            <h3 class="font-display font-bold text-lg text-zinc-900 dark:text-white mb-2 pr-6">Multi-Context AI Chatbot
+            </h3>
+            <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed mb-5 flex-1">Built a secure
+              Retrieval-Augmented Generation (RAG) chatbot capable of intelligently routing queries across databases,
+              enterprise APIs, PDF knowledge bases, and large language models with schema-aware NL-to-SQL generation and
+              role-based access control.</p>
+            <div class="flex flex-wrap gap-2 pt-4 border-t border-zinc-100 dark:border-zinc-800">
+              <span
+                class="chip border border-zinc-200 dark:border-zinc-700 text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">Python</span>
+              <span
+                class="chip border border-zinc-200 dark:border-zinc-700 text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">LangChain</span>
+              <span
+                class="chip border border-zinc-200 dark:border-zinc-700 text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">FAISS</span>
+              <span
+                class="chip border border-zinc-200 dark:border-zinc-700 text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">HuggingFace</span>
+              <span
+                class="chip border border-zinc-200 dark:border-zinc-700 text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">ChatGroq</span>
+              <span
+                class="chip border border-zinc-200 dark:border-zinc-700 text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">SQL</span>
+              <span
+                class="chip border border-zinc-200 dark:border-zinc-700 text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">Flask</span>
+            </div>
+          </article>
+
+          <!-- Intelligent PDF Reader -->
+          <article
+            class="reveal d3 card-h relative flex flex-col bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-7 border border-zinc-100 dark:border-zinc-800">
+            <a href="https://github.com/Sanjana-Moturi/Intelligent-PDF-Reader" target="_blank" rel="noopener noreferrer"
+              aria-label="View Intelligent PDF Reader on GitHub" class="gh-link absolute top-6 right-6 text-zinc-400">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+              </svg>
+            </a>
+            <p class="font-mono text-[11px] text-zinc-400 mb-2">MAY 2026</p>
+            <span
+              class="inline-block w-fit text-[11px] font-medium uppercase tracking-wide px-2.5 py-1 rounded-full mb-3 cat-pill">AI
+              · OCR · Document Intelligence</span>
+            <h3 class="font-display font-bold text-lg text-zinc-900 dark:text-white mb-2 pr-6">Intelligent PDF Reader
+            </h3>
+            <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed mb-5 flex-1">Developed a dual-mode
+              document intelligence system that extracts text directly from digital PDFs and applies OCR for scanned
+              documents, enabling searchable document retrieval through a unified processing pipeline.</p>
+            <div class="flex flex-wrap gap-2 pt-4 border-t border-zinc-100 dark:border-zinc-800">
+              <span
+                class="chip border border-zinc-200 dark:border-zinc-700 text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">Python</span>
+              <span
+                class="chip border border-zinc-200 dark:border-zinc-700 text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">Flask</span>
+              <span
+                class="chip border border-zinc-200 dark:border-zinc-700 text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">PyMuPDF</span>
+              <span
+                class="chip border border-zinc-200 dark:border-zinc-700 text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">DocTR</span>
+              <span
+                class="chip border border-zinc-200 dark:border-zinc-700 border border-zinc-200 dark:border-zinc-700 border border-zinc-200 dark:border-zinc-700 text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">OCR</span>
+            </div>
+          </article>
+
+          <!-- CareConnect -->
+          <article
+            class="reveal d1 card-h relative flex flex-col bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-7 border border-zinc-100 dark:border-zinc-800">
+            <a href="https://github.com/Sanjana-Moturi/CareConnect" target="_blank" rel="noopener noreferrer"
+              aria-label="View CareConnect on GitHub" class="gh-link absolute top-6 right-6 text-zinc-400">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+              </svg>
+            </a>
+            <p class="font-mono text-[11px] text-zinc-400 mb-2">MAR 2026</p>
+            <span
+              class="inline-block w-fit text-[11px] font-medium uppercase tracking-wide px-2.5 py-1 rounded-full mb-3 cat-pill">Healthcare
+              AI · Full Stack · ML</span>
+            <h3 class="font-display font-bold text-lg text-zinc-900 dark:text-white mb-2 pr-6">CareConnect - MedFlow AI
+            </h3>
+            <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed mb-5 flex-1">Engineered an AI-powered
+              healthcare platform that qualifies patient inquiries, automates appointment scheduling, synchronizes
+              symptom scoring, and manages hospital workflows through web and Telegram interfaces.</p>
+            <div class="flex flex-wrap gap-2 pt-4 border-t border-zinc-100 dark:border-zinc-800">
+              <span
+                class="chip border border-zinc-200 dark:border-zinc-700 border border-zinc-200 dark:border-zinc-700 text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">Python</span>
+              <span
+                class="chip border border-zinc-200 dark:border-zinc-700 border border-zinc-200 dark:border-zinc-700 text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">Flask</span>
+              <span
+                class="chip border border-zinc-200 dark:border-zinc-700 border border-zinc-200 dark:border-zinc-700 text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">React</span>
+              <span
+                class="chip border border-zinc-200 dark:border-zinc-700 border border-zinc-200 dark:border-zinc-700 text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">SQLite</span>
+              <span
+                class="chip border border-zinc-200 dark:border-zinc-700 border border-zinc-200 dark:border-zinc-700 text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">scikit-learn</span>
+              <span
+                class="chip border border-zinc-200 dark:border-zinc-700 border border-zinc-200 dark:border-zinc-700 text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">Telegram
+                Bot API</span>
+            </div>
+          </article>
+
+          <!-- Drone Scheduler -->
+          <article
+            class="reveal d2 card-h relative flex flex-col bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-7 border border-zinc-100 dark:border-zinc-800">
+            <a href="https://github.com/Sanjana-Moturi/Drone-Scheduler" target="_blank" rel="noopener noreferrer"
+              aria-label="View Drone Scheduler on GitHub" class="gh-link absolute top-6 right-6 text-zinc-400">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+              </svg>
+            </a>
+            <p class="font-mono text-[11px] text-zinc-400 mb-2">MAR 2026</p>
+            <span
+              class="inline-block w-fit text-[11px] font-medium uppercase tracking-wide px-2.5 py-1 rounded-full mb-3 cat-pill">Algorithms
+              · Optimization</span>
+            <h3 class="font-display font-bold text-lg text-zinc-900 dark:text-white mb-2 pr-6">Drone Scheduler</h3>
+            <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed mb-5 flex-1">Designed an intelligent
+              scheduling system that determines optimal drone flight windows using live weather forecasts and a Dynamic
+              Maximum Sliding Window algorithm to maximize mission completion before deadlines.</p>
+            <div class="flex flex-wrap gap-2 pt-4 border-t border-zinc-100 dark:border-zinc-800">
+              <span
+                class="chip border border-zinc-200 dark:border-zinc-700 text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">Python</span>
+              <span
+                class="chip border border-zinc-200 dark:border-zinc-700 text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">Weather
+                API</span>
+              <span
+                class="chip border border-zinc-200 dark:border-zinc-700 text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">Scheduling
+                Algorithms</span>
+            </div>
+          </article>
+
+          <!-- AI File Cleansing (6th) -->
+          <article
+            class="reveal d3 card-h relative flex flex-col bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-7 border border-zinc-100 dark:border-zinc-800">
+            <a href="https://github.com/Sanjana-Moturi/file-cleanser-analyser" target="_blank" rel="noopener noreferrer"
+              aria-label="View AI File Cleansing & Analysis on GitHub"
+              class="gh-link absolute top-6 right-6 text-zinc-400">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+              </svg>
+            </a>
+            <p class="font-mono text-[11px] text-zinc-400 mb-2">SEP 2025</p>
+            <span
+              class="inline-block w-fit text-[11px] font-medium uppercase tracking-wide px-2.5 py-1 rounded-full mb-3 cat-pill">Cybersecurity
+              · AI · Data Privacy</span>
+            <h3 class="font-display font-bold text-lg text-zinc-900 dark:text-white mb-2 pr-6">AI File Cleansing &amp;
+              Analysis</h3>
+            <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed mb-5 flex-1">Built an AI-driven pipeline
+              that detects and masks Personally Identifiable Information (PII) from documents before generating
+              analytical insights for cybersecurity and compliance workflows.</p>
+            <div class="flex flex-wrap gap-2 pt-4 border-t border-zinc-100 dark:border-zinc-800">
+              <span
+                class="chip border border-zinc-200 dark:border-zinc-700 text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">Python</span>
+              <span
+                class="chip border border-zinc-200 dark:border-zinc-700 text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">NLP</span>
+              <span
+                class="chip border border-zinc-200 dark:border-zinc-700 text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">PII
+                Detection</span>
+              <span
+                class="chip border border-zinc-200 dark:border-zinc-700 text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">Data
+                Analysis</span>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Remaining projects (toggled) -->
+        <div x-show="showMore" x-cloak x-transition:enter="transition ease-out duration-500"
+          x-transition:enter-start="opacity-0 -translate-y-3" x-transition:enter-end="opacity-100 translate-y-0"
+          x-transition:leave="transition ease-in duration-300" x-transition:leave-start="opacity-100 translate-y-0"
+          x-transition:leave-end="opacity-0 -translate-y-3" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
+
+          <!-- AgriBot -->
+          <article
+            class="card-h relative flex flex-col bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-7 border border-zinc-100 dark:border-zinc-800">
+            <a href="https://github.com/Sanjana-Moturi/agribot" target="_blank" rel="noopener noreferrer"
+              aria-label="View AgriBot on GitHub" class="gh-link absolute top-6 right-6 text-zinc-400">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+              </svg>
+            </a>
+            <p class="font-mono text-[11px] text-zinc-400 mb-2">JAN 2026</p>
+            <span
+              class="inline-block w-fit text-[11px] font-medium uppercase tracking-wide px-2.5 py-1 rounded-full mb-3 cat-pill">Generative
+              AI · Agriculture · RAG</span>
+            <h3 class="font-display font-bold text-lg text-zinc-900 dark:text-white mb-2 pr-6">AgriBot</h3>
+            <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed mb-5 flex-1">Developed an AI-powered
+              agricultural assistant that leverages Retrieval-Augmented Generation (RAG) to provide accurate,
+              context-aware responses to farmers using domain-specific agricultural knowledge with 0% hallucination.</p>
+            <div class="flex flex-wrap gap-2 pt-4 border-t border-zinc-100 dark:border-zinc-800">
+              <span
+                class="chip border border-zinc-200 dark:border-zinc-700 text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">Python</span>
+              <span
+                class="chip border border-zinc-200 dark:border-zinc-700 text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">LangChain</span>
+              <span
+                class="chip border border-zinc-200 dark:border-zinc-700 text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">FAISS</span>
+              <span
+                class="chip border border-zinc-200 dark:border-zinc-700 text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">LLM</span>
+              <span
+                class="chip border border-zinc-200 dark:border-zinc-700 text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">RAG</span>
+            </div>
+          </article>
+
+          <!-- HCI Simulator -->
+          <article
+            class="card-h relative flex flex-col bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-7 border border-zinc-100 dark:border-zinc-800">
+            <a href="https://github.com/Sanjana-Moturi/HCI-simulator" target="_blank" rel="noopener noreferrer"
+              aria-label="View HCI Simulator on GitHub" class="gh-link absolute top-6 right-6 text-zinc-400">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+              </svg>
+            </a>
+            <p class="font-mono text-[11px] text-zinc-400 mb-2">SEP 2025</p>
+            <span
+              class="inline-block w-fit text-[11px] font-medium uppercase tracking-wide px-2.5 py-1 rounded-full mb-3 cat-pill">Embedded
+              Systems · HCI</span>
+            <h3 class="font-display font-bold text-lg text-zinc-900 dark:text-white mb-2 pr-6">HCI Simulator</h3>
+            <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed mb-3">Developed a multimodal
+              human-computer interaction simulator using accelerometer-based head tracking and IR-based blink detection
+              to emulate hands-free cursor navigation and click actions.</p>
+            <div class="flex flex-wrap gap-2 mt-auto pt-4 border-t border-zinc-100 dark:border-zinc-800">
+              <span
+                class="chip border border-zinc-200 dark:border-zinc-700 text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">Accelerometer</span>
+              <span
+                class="chip border border-zinc-200 dark:border-zinc-700 text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">IR
+                Sensor</span>
+            </div>
+          </article>
+
+          <!-- Klimate -->
+          <article
+            class="card-h relative flex flex-col bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-7 border border-zinc-100 dark:border-zinc-800">
+            <a href="https://github.com/Sanjana-Moturi/Klimate" target="_blank" rel="noopener noreferrer"
+              aria-label="View Klimate on GitHub" class="gh-link absolute top-6 right-6 text-zinc-400">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+              </svg>
+            </a>
+            <p class="font-mono text-[11px] text-zinc-400 mb-2">JUN 2025</p>
+            <span
+              class="inline-block w-fit text-[11px] font-medium uppercase tracking-wide px-2.5 py-1 rounded-full mb-3 cat-pill">Full
+              Stack · Web Development</span>
+            <h3 class="font-display font-bold text-lg text-zinc-900 dark:text-white mb-2 pr-6">Klimate</h3>
+            <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed mb-5 flex-1">Built a modern weather
+              dashboard with real-time forecasts, persistent search history, favorite locations, and interactive climate
+              visualizations using a scalable React architecture.</p>
+            <div class="flex flex-wrap gap-2 pt-4 border-t border-zinc-100 dark:border-zinc-800">
+              <span
+                class="chip border border-zinc-200 dark:border-zinc-700 text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">React</span>
+              <span
+                class="chip border border-zinc-200 dark:border-zinc-700 text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">TypeScript</span>
+              <span
+                class="chip border border-zinc-200 dark:border-zinc-700 text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">TanStack
+                Query</span>
+              <span
+                class="chip border border-zinc-200 dark:border-zinc-700 text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">Tailwind
+                CSS</span>
+              <span
+                class="chip border border-zinc-200 dark:border-zinc-700 text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">Recharts</span>
+            </div>
+          </article>
+
+          <!-- DocConnect -->
+          <article
+            class="card-h relative flex flex-col bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-7 border border-zinc-100 dark:border-zinc-800">
+            <a href="https://github.com/Sanjana-Moturi/DocConnect" target="_blank" rel="noopener noreferrer"
+              aria-label="View DocConnect on GitHub" class="gh-link absolute top-6 right-6 text-zinc-400">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+              </svg>
+            </a>
+            <p class="font-mono text-[11px] text-zinc-400 mb-2">MAY 2025</p>
+            <span
+              class="inline-block w-fit text-[11px] font-medium uppercase tracking-wide px-2.5 py-1 rounded-full mb-3 cat-pill">Healthcare
+              · Full Stack</span>
+            <h3 class="font-display font-bold text-lg text-zinc-900 dark:text-white mb-2 pr-6">DocConnect</h3>
+            <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed mb-5 flex-1">Developed a MERN-based
+              healthcare platform that streamlines doctor discovery, appointment scheduling, and patient management
+              through a responsive web interface.</p>
+            <div class="flex flex-wrap gap-2 pt-4 border-t border-zinc-100 dark:border-zinc-800">
+              <span
+                class="chip border border-zinc-200 dark:border-zinc-700 text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">MongoDB</span>
+              <span
+                class="chip border border-zinc-200 dark:border-zinc-700 text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">Express.js</span>
+              <span
+                class="chip border border-zinc-200 dark:border-zinc-700 text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">React</span>
+              <span
+                class="chip border border-zinc-200 dark:border-zinc-700 text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">Node.js</span>
+              <span
+                class="chip border border-zinc-200 dark:border-zinc-700 text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">Tailwind
+                CSS</span>
+            </div>
+          </article>
+
+          <!-- MEDbot -->
+          <article
+            class="card-h relative flex flex-col bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-7 border border-zinc-100 dark:border-zinc-800">
+            <a href="https://github.com/Sanjana-Moturi/MEDbot" target="_blank" rel="noopener noreferrer"
+              aria-label="View MEDbot on GitHub" class="gh-link absolute top-6 right-6 text-zinc-400">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+              </svg>
+            </a>
+            <p class="font-mono text-[11px] text-zinc-400 mb-2">FEB 2025</p>
+            <span
+              class="inline-block w-fit text-[11px] font-medium uppercase tracking-wide px-2.5 py-1 rounded-full mb-3 cat-pill">Healthcare
+              · AI · Full Stack</span>
+            <h3 class="font-display font-bold text-lg text-zinc-900 dark:text-white mb-2 pr-6">MEDbot - Meal Executor
+              &amp; Diet Planner</h3>
+            <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed mb-5 flex-1">Designed a health assistant
+              that combines ingredient-based recipe recommendations, BMI-driven diet planning, and personalized wellness
+              guidance within a unified platform.</p>
+            <div class="flex flex-wrap gap-2 pt-4 border-t border-zinc-100 dark:border-zinc-800">
+              <span
+                class="chip border border-zinc-200 dark:border-zinc-700 text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">React</span>
+              <span
+                class="chip border border-zinc-200 dark:border-zinc-700 text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">Django</span>
+              <span
+                class="chip border border-zinc-200 dark:border-zinc-700 text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">MySQL</span>
+              <span
+                class="chip border border-zinc-200 dark:border-zinc-700 text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">Python</span>
+            </div>
+          </article>
+
+          <!-- V-Shelf -->
+          <article
+            class="card-h relative flex flex-col bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-7 border border-zinc-100 dark:border-zinc-800">
+            <a href="https://github.com/Sanjana-Moturi/V-SHELF" target="_blank" rel="noopener noreferrer"
+              aria-label="View V-Shelf on GitHub" class="gh-link absolute top-6 right-6 text-zinc-400">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+              </svg>
+            </a>
+            <p class="font-mono text-[11px] text-zinc-400 mb-2">FEB 2025</p>
+            <span
+              class="inline-block w-fit text-[11px] font-medium uppercase tracking-wide px-2.5 py-1 rounded-full mb-3 cat-pill">EdTech · Full
+              Stack</span>
+            <h3 class="font-display font-bold text-lg text-zinc-900 dark:text-white mb-2 pr-6">V-Shelf</h3>
+            <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed mb-5 flex-1">Created an intelligent
+              digital library platform featuring advanced book search, genre-based filtering, and an integrated AI
+              chatbot to enhance resource discovery.</p>
+            <div class="flex flex-wrap gap-2 pt-4 border-t border-zinc-100 dark:border-zinc-800">
+              <span
+                class="chip border border-zinc-200 dark:border-zinc-700 text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">React</span>
+              <span
+                class="chip border border-zinc-200 dark:border-zinc-700 text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">Node.js</span>
+              <span
+                class="chip border border-zinc-200 dark:border-zinc-700 text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">MongoDB</span>
+              <span
+                class="chip border border-zinc-200 dark:border-zinc-700 text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">AI
+                Chatbot</span>
+            </div>
+          </article>
+
+          <!-- Alert Box -->
+          <article
+            class="card-h relative flex flex-col bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-7 border border-zinc-100 dark:border-zinc-800">
+            <a href="https://github.com/Sanjana-Moturi/Alert-box" target="_blank" rel="noopener noreferrer"
+              aria-label="View Alert Box on GitHub" class="gh-link absolute top-6 right-6 text-zinc-400">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+              </svg>
+            </a>
+            <p class="font-mono text-[11px] text-zinc-400 mb-2">JAN 2025</p>
+            <span
+              class="inline-block w-fit text-[11px] font-medium uppercase tracking-wide px-2.5 py-1 rounded-full mb-3 cat-pill">Machine
+              Learning · Desktop App</span>
+            <h3 class="font-display font-bold text-lg text-zinc-900 dark:text-white mb-2 pr-6">Alert Box</h3>
+            <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed mb-5 flex-1">Built a desktop notification
+              manager that classifies messages as spam or legitimate using machine learning while supporting search,
+              filtering, and export functionalities.</p>
+            <div class="flex flex-wrap gap-2 pt-4 border-t border-zinc-100 dark:border-zinc-800">
+              <span
+                class="chip border border-zinc-200 dark:border-zinc-700 text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">Python</span>
+              <span
+                class="chip border border-zinc-200 dark:border-zinc-700 text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">Tkinter</span>
+              <span
+                class="chip border border-zinc-200 dark:border-zinc-700 text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">Pandas</span>
+              <span
+                class="chip border border-zinc-200 dark:border-zinc-700 text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">scikit-learn</span>
+              <span
+                class="chip border border-zinc-200 dark:border-zinc-700 text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">ttkbootstrap</span>
+            </div>
+          </article>
+
+          <!-- Digital Assistant -->
+          <article
+            class="card-h relative flex flex-col bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-7 border border-zinc-100 dark:border-zinc-800">
+            <a href="https://github.com/Sanjana-Moturi" target="_blank" rel="noopener noreferrer"
+              aria-label="View Digital Assistant for Legal Awareness on GitHub"
+              class="gh-link absolute top-6 right-6 text-zinc-400">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+              </svg>
+            </a>
+            <p class="font-mono text-[11px] text-zinc-400 mb-2">SEP 2023</p>
+            <span
+              class="inline-block w-fit text-[11px] font-medium uppercase tracking-wide px-2.5 py-1 rounded-full mb-3 cat-pill">NLP
+              · Accessibility</span>
+            <h3 class="font-display font-bold text-lg text-zinc-900 dark:text-white mb-2 pr-6">Digital Assistant for
+              Legal Awareness</h3>
+            <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed mb-5 flex-1">Developed a multilingual
+              voice assistant that translates spoken legal terminology into multiple languages and delivers speech
+              output to improve legal accessibility.</p>
+            <div class="flex flex-wrap gap-2 pt-4 border-t border-zinc-100 dark:border-zinc-800">
+              <span
+                class="chip border border-zinc-200 dark:border-zinc-700 text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">Python</span>
+              <span
+                class="chip border border-zinc-200 dark:border-zinc-700 text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">Tkinter</span>
+              <span
+                class="chip border border-zinc-200 dark:border-zinc-700 text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">Speech
+                Recognition</span>
+              <span
+                class="chip border border-zinc-200 dark:border-zinc-700 text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-2.5 py-1 rounded-full">Text-to-Speech</span>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Show more / less button -->
+        <div class="text-center mt-12">
+          <button @click="showMore = !showMore"
+            class="more-btn inline-flex items-center gap-2 border border-zinc-300 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 font-medium px-7 py-3 rounded-full hover:bg-zinc-50 dark:hover:bg-zinc-900 hover:border-accent dark:hover:border-accent-light text-sm">
+            <span x-text="showMore ? 'Show less' : 'Show more projects'"></span>
+            <svg class="w-4 h-4 transition-transform duration-300" :class="showMore ? 'rotate-180' : ''" fill="none"
+              viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ EDUCATION & PUBLICATIONS ═══ -->
+    <section id="education" class="py-24 bg-zinc-50 dark:bg-zinc-900/40">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="grid lg:grid-cols-[0.9fr_1.1fr] gap-14">
+
+          <div>
+            <p class="reveal font-mono text-xs text-accent tracking-widest uppercase mb-3">Academics</p>
+            <h2 class="reveal d1 font-display font-bold text-4xl md:text-5xl text-zinc-900 dark:text-white mb-8">
+              Education</h2>
+            <div
+              class="reveal d2 card-h bg-white dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800 rounded-2xl p-7">
+              <p class="font-mono text-xs text-accent mb-3">2023 - PRESENT</p>
+              <h3 class="font-display font-bold text-lg text-zinc-900 dark:text-white mb-1">B.Tech, Computer Science
+                Engineering</h3>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 mb-1">Specialization in Cyber-Physical Systems</p>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 mb-5">Vellore Institute of Technology, Chennai Campus
+              </p>
+              <div class="flex items-center gap-2 pt-5 border-t border-zinc-200 dark:border-zinc-800">
+                <span class="font-display font-bold text-2xl text-zinc-900 dark:text-white">8.77</span>
+                <span class="text-xs text-zinc-500 dark:text-zinc-400">CGPA / 10</span>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <p class="reveal font-mono text-xs text-accent tracking-widest uppercase mb-3">Research</p>
+            <h2 class="reveal d1 font-display font-bold text-4xl md:text-5xl text-zinc-900 dark:text-white mb-8">
+              Publications</h2>
+
+            <div class="space-y-5">
+              <div
+                class="reveal d2 card-h bg-white dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800 rounded-2xl p-7">
+                <div class="flex items-center gap-2 mb-3">
+                  <span class="text-xs px-2.5 py-1 rounded-full"
+                    style="background:#E4F5F2;color:#0F7A6D;border:1px solid #CBEAE4;">Under review</span>
+                </div>
+                <h3 class="font-display font-bold text-base text-zinc-900 dark:text-white mb-2">Automated OCT Skin Layer
+                  Segmentation using Deep Learning</h3>
+                <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed mb-3">A deep learning framework for
+                  automated Optical Coherence Tomography skin layer segmentation, supporting early diagnosis of Diabetic
+                  Foot Ulcers using 11 custom U-Net variants and Grad-CAM analysis.</p>
+                <p class="font-mono text-xs text-zinc-400">Dice 0.8518 · AUC-ROC 0.9567</p>
+              </div>
+
+              <div
+                class="reveal d3 card-h bg-white dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800 rounded-2xl p-7">
+                <div class="flex items-center gap-2 mb-3">
+                  <span class="text-xs px-2.5 py-1 rounded-full"
+                    style="background:#E4F5F2;color:#0F7A6D;border:1px solid #CBEAE4;">Under review</span>
+                </div>
+                <h3 class="font-display font-bold text-base text-zinc-900 dark:text-white mb-2">Hybrid Intrusion
+                  Detection System</h3>
+                <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed mb-3">A hybrid machine learning
+                  framework combining ensemble learning with anomaly detection - a stacked ensemble of RF, XGBoost, DNN,
+                  Autoencoder and Logistic Regression with SHAP explainability for zero-day threat detection.</p>
+                <p class="font-mono text-xs text-zinc-400">97.64% weighted F1-score on CIC-IDS2017</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ CONTACT ═══ -->
+    <section id="contact" class="pb-20 pt-20">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="bg-zinc-900 dark:bg-zinc-800 rounded-3xl p-10 md:p-16 relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-64 h-64 bg-accent/20 rounded-full blur-3xl pointer-events-none"
+            aria-hidden="true"></div>
+          <div class="absolute bottom-0 left-0 w-40 h-40 bg-accent/10 rounded-full blur-2xl pointer-events-none"
+            aria-hidden="true"></div>
+
+          <div class="relative z-10 grid md:grid-cols-2 gap-12 items-start">
+
+            <div>
+              <p class="reveal font-mono text-xs text-accent tracking-widest uppercase mb-3">Get in touch</p>
+              <h2 class="reveal d1 font-display font-bold text-4xl md:text-5xl text-white leading-tight mb-5">Let's
+                build<br>something</h2>
+              <p class="reveal d2 text-zinc-400 leading-relaxed mb-8">I'm open to internships, research collaborations
+                and full-stack or applied-AI projects. Reach out and let's talk.</p>
+
+              <div class="reveal d3 flex flex-col gap-4">
+                <a href="mailto:sanjanamoturi24@gmail.com"
+                  class="group flex items-center gap-3 text-zinc-400 hover:text-white transition-colors">
+                  <span
+                    class="w-9 h-9 flex items-center justify-center bg-zinc-800 rounded-lg group-hover:bg-accent/20 transition-colors shrink-0">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                    </svg>
+                  </span>
+                  <span class="text-sm">sanjanamoturi24@gmail.com</span>
+                </a>
+                <a href="https://www.linkedin.com/in/sanjana-moturi-1163b6288" rel="noopener noreferrer" target="_blank"
+                  class="group flex items-center gap-3 text-zinc-400 hover:text-white transition-colors">
+                  <span
+                    class="w-9 h-9 flex items-center justify-center bg-zinc-800 rounded-lg group-hover:bg-accent/20 transition-colors shrink-0">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                    </svg>
+                  </span>
+                  <span class="text-sm">linkedin.com/in/sanjana-moturi</span>
+                </a>
+                <a href="https://github.com/Sanjana-Moturi" rel="noopener noreferrer" target="_blank"
+                  class="group flex items-center gap-3 text-zinc-400 hover:text-white transition-colors">
+                  <span
+                    class="w-9 h-9 flex items-center justify-center bg-zinc-800 rounded-lg group-hover:bg-accent/20 transition-colors shrink-0">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                    </svg>
+                  </span>
+                  <span class="text-sm">github.com/Sanjana-Moturi</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="reveal d2"
+              x-data="{ name:'', email:'', subject:'', message:'', sending:false, sent:false, error:false }">
+              <form @submit.prevent="
+            sending = true; sent = false; error = false;
+            emailjs.send('service_vd7kh2l', 'template_4voyfpe', {
+              from_name: name,
+              from_email: email,
+              subject: subject || ('Portfolio inquiry from ' + name),
+              message: message
+            }).then(() => {
+               sending = false;
+    sent = true;
+
+    name='';
+    email='';
+    subject='';
+    message='';
+
+})
+.catch((err) => {
+
+    console.log(err);
+
+    sending = false;
+    error = true;
+
+});
+          ">
+                <div class="flex flex-col gap-4">
+                  <div class="grid sm:grid-cols-2 gap-4">
+                    <div>
+                      <label for="fname" class="block text-xs font-medium text-zinc-400 mb-1.5">Name <span
+                          aria-hidden="true">*</span></label>
+                      <input type="text" id="fname" x-model="name" placeholder="Your name" required autocomplete="name"
+                        class="w-full bg-zinc-800 border border-zinc-700 text-white text-sm rounded-xl px-4 py-3 placeholder-zinc-600 focus:outline-none focus:border-accent transition-colors">
+                    </div>
+                    <div>
+                      <label for="femail" class="block text-xs font-medium text-zinc-400 mb-1.5">Email <span
+                          aria-hidden="true">*</span></label>
+                      <input type="email" id="femail" x-model="email" placeholder="you@company.com" required
+                        autocomplete="email"
+                        class="w-full bg-zinc-800 border border-zinc-700 text-white text-sm rounded-xl px-4 py-3 placeholder-zinc-600 focus:outline-none focus:border-accent transition-colors">
+                    </div>
+                  </div>
+                  <div>
+                    <label for="fsubject" class="block text-xs font-medium text-zinc-400 mb-1.5">Subject</label>
+                    <input type="text" id="fsubject" x-model="subject" placeholder="Your subject"
+                      class="w-full bg-zinc-800 border border-zinc-700 text-white text-sm rounded-xl px-4 py-3 placeholder-zinc-600 focus:outline-none focus:border-accent transition-colors">
+                  </div>
+                  <div>
+                    <label for="fmessage" class="block text-xs font-medium text-zinc-400 mb-1.5">Message <span
+                        aria-hidden="true">*</span></label>
+                    <textarea id="fmessage" x-model="message" rows="4" placeholder="Your message..." required
+                      class="w-full bg-zinc-800 border border-zinc-700 text-white text-sm rounded-xl px-4 py-3 placeholder-zinc-600 focus:outline-none focus:border-accent transition-colors resize-none"></textarea>
+                  </div>
+                  <button type="submit" :disabled="sending"
+                    class="shimmer w-full bg-accent text-white font-display font-bold text-sm py-3.5 rounded-xl hover:bg-accent-light transition-colors disabled:opacity-60">
+                    <span x-show="!sending">Send message →</span>
+                    <span x-show="sending" x-cloak>Sending...</span>
+                  </button>
+                  <p x-show="sent" x-cloak class="text-xs text-emerald-400">Message sent - I'll get back to you soon.
+                  </p>
+                  <p x-show="error" x-cloak class="text-xs text-red-400">Something went wrong - please email me directly
+                    at sanjanamoturi24@gmail.com.</p>
+                </div>
+            </div>
+            </form>
+          </div>
+
+        </div>
+      </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-zinc-100 dark:border-zinc-900">
+    <div class="max-w-6xl mx-auto px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p class="text-sm text-zinc-400">© <span id="year"></span> Sanjana Moturi. All rights reserved.</p>
+      <p class="text-xs text-zinc-500">Chennai, Tamil Nadu, India</p>
+    </div>
+  </footer>
+
+  <script>
+    function app() {
+      return {
+        dark: window.matchMedia('(prefers-color-scheme: dark)').matches,
+        mobileMenu: false,
+        scrolled: false,
+        current: 'about',
+
+        init() {
+          window.addEventListener('scroll', () => {
+            this.scrolled = window.scrollY > 20;
+            this.updateActive();
+          }, { passive: true });
+
+          const io = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+          }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+          document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+          document.getElementById('year').textContent = new Date().getFullYear();
+          this.updateActive();
+        },
+
+        updateActive() {
+          const ids = ['contact', 'education', 'projects', 'skills', 'experience', 'about'];
+          for (const id of ids) {
+            const el = document.getElementById(id);
+            if (el && window.scrollY >= el.offsetTop - 140) { this.current = id; return; }
+          }
+          this.current = 'about';
+        }
+      }
+    }
+  </script>
+
+</body>
+
+</html>
